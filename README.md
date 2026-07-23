@@ -56,7 +56,6 @@ typst compile --input logo-image=/path/to/logo.png --input banner-image=/path/to
 
 ```typst
 #import "template.typ": *
-#import "template.typ": configure-fonts  // 导入配置函数
 
 // 启用本地字体（默认使用系统字体如 SimSun、SimHei）
 configure-fonts(
@@ -78,42 +77,35 @@ configure-fonts(
 #### 本科毕业设计（论文）
 
 ```typst
-#thesis(
-  title: "你的论文题目",
-  title_en: "Your English Title",  // 外文题目（可选）
-  author: "你的姓名",
-  student_id: "你的学号",
-  advisor: "指导教师",
-  major: "你的专业",
-  school: "你的学院",
-  class_info: "年级班别，如 2022级 1班",
-  abstract_cn: [中文摘要内容...],
-  keywords_cn: ("关键词1", "关键词2"),
-  abstract_en: [English abstract...],  // 可选
-  keywords_en: ("keyword1", "keyword2"), // 可选
-  header_text: "页眉显示的文字（可为空，默认使用论文题目）"
-)[
+// 编辑 metadata/common.typ，填写你的元数据
+
+#import "template.typ": *
+#import "metadata/common.typ": metadata
+
+#thesis(metadata, show_cover: true)[
   #include "chapters/1-introduction.typ"
-  // ... 其他章节
+  #include "chapters/2-related.typ"
+  #include "chapters/3-method.typ"
+  #include "chapters/4-experiment.typ"
+  #include "chapters/5-conclusion.typ"
+  #include "chapters/appendix.typ"
 ]
 ```
 
 #### 程序设计课程设计报告
 
 ```typst
-#course-report(
-  title: "课程设计题目",
-  author: "你的姓名",
-  student_id: "你的学号",
-  advisor: "指导教师",
-  major: "你的专业",
-  school: "你的学院",
-  class_info: "年级班别",
-  grade: "",  // 成绩（答辩后填写，可选）
-  header_text: "页眉显示的文字（可为空，默认使用题目）"
-)[
+// 编辑 metadata/common.typ，填写你的元数据
+
+#import "template.typ": *
+#import "metadata/common.typ": metadata
+
+#course-report(metadata)[
   #include "chapters/1-introduction.typ"
-  // ... 其他章节
+  #include "chapters/2-related.typ"
+  #include "chapters/3-method.typ"
+  #include "chapters/4-experiment.typ"
+  #include "chapters/5-conclusion.typ"
 ]
 ```
 
@@ -137,44 +129,89 @@ typst compile main.typ
 
 输出文件为 `main.pdf`。
 
-## 模板参数说明
+## 元数据配置
 
-### `#thesis(...)` 参数（本科毕业设计）
+模板使用统一的元数据配置机制。所有文档信息只需在 `metadata/common.typ` 文件中填写一次，模板函数通过 `metadata` 参数自动获取。
 
-| 参数 | 类型 | 说明 |
-|------|------|------|
-| `title` | `string` | 论文题目（必填） |
-| `title_en` | `string` | 外文题目（可选） |
-| `author` | `string` | 作者姓名（必填） |
-| `student_id` | `string` | 学号（必填） |
-| `advisor` | `string` | 指导教师（必填） |
-| `major` | `string` | 专业名称（必填） |
-| `school` | `string` | 学院名称（必填） |
-| `class_info` | `string` | 年级班别（必填） |
-| `date` | `datetime` | 提交日期（默认今天） |
-| `abstract_cn` | `content` | 中文摘要（必填） |
-| `keywords_cn` | `array` | 中文关键词数组（必填） |
-| `abstract_en` | `content` | 英文摘要（可选） |
-| `keywords_en` | `array` | 英文关键词（可选） |
-| `header_text` | `string \| none` | 页眉文字，默认使用论文题目 |
-| `show_cover` | `bool` | 是否显示封面（默认 true） |
-| `body` | `content` | 正文内容 |
+### 配置步骤
 
-### `#course-report(...)` 参数（课程设计报告）
+1. 打开 `metadata/common.typ`
+2. 填写所有需要的字段
+3. 在 `main.typ` 中直接传入 `metadata` 字典
 
-| 参数 | 类型 | 说明 |
-|------|------|------|
-| `title` | `string` | 课程设计题目（必填） |
-| `author` | `string` | 作者姓名（必填） |
-| `student_id` | `string` | 学号（必填） |
-| `advisor` | `string` | 指导教师（必填） |
-| `major` | `string` | 专业名称（必填） |
-| `school` | `string` | 学院名称（必填） |
-| `class_info` | `string` | 年级班别（必填） |
-| `grade` | `string` | 成绩（可选，答辩后填写） |
-| `date` | `datetime` | 提交日期（默认今天） |
-| `header_text` | `string \| none` | 页眉文字，默认使用题目 |
-| `body` | `content` | 正文内容 |
+### `metadata` 字段说明
+
+| 字段 | 类型 | 说明 | 适用范围 |
+|------|------|------|----------|
+| `title` | `string` | 题目 | 论文、课程设计 |
+| `title_en` | `string` | 外文题目 | 论文（可选） |
+| `author` | `string` | 作者姓名 | 论文、课程设计 |
+| `student_id` | `string` | 学号 | 论文、课程设计 |
+| `advisor` | `string` | 指导教师 | 论文、课程设计 |
+| `major` | `string` | 专业名称 | 论文、课程设计 |
+| `school` | `string` | 学院名称 | 论文、课程设计 |
+| `class_info` | `string` | 年级班别 | 论文、课程设计 |
+| `date` | `datetime` | 提交日期（默认今天） | 论文、课程设计 |
+| `abstract_cn` | `content` | 中文摘要 | 论文（必填） |
+| `keywords_cn` | `array` | 中文关键词 | 论文（必填） |
+| `abstract_en` | `content` | 英文摘要 | 论文（可选） |
+| `keywords_en` | `array` | 英文关键词 | 论文（可选） |
+| `header_text` | `string \| none` | 页眉文字（默认使用题目） | 论文、课程设计 |
+| `grade` | `string` | 成绩 | 课程设计（可选） |
+
+### 模板函数
+
+```typst
+// 本科毕业设计（论文）
+#thesis(metadata, show_cover: true)[ body ]
+
+// 程序设计课程设计报告
+#course-report(metadata)[ body ]
+```
+
+**注意**：`show_cover` 参数仅 `#thesis` 支持，默认为 `true`。课程设计报告封面始终显示。
+
+### 元数据填写示例
+
+`metadata/common.typ` 文件内容示例：
+
+```typst
+#let metadata = (
+  // ========== 基本信息 ==========
+  title: "基于机器学习的图像分类系统设计与实现",
+  title_en: "Design and Implementation of Image Classification System Based on Machine Learning",
+  author: "张三",
+  student_id: "1234567890",
+  advisor: "李四 教授",
+  major: "计算机科学与技术",
+  school: "计算机学院",
+  class_info: "2022级 1班",
+  date: datetime.today(),
+  
+  // ========== 论文专用 ==========
+  abstract_cn: [
+    本文研究图像分类技术在机器学习领域的应用...
+  ],
+  keywords_cn: ("机器学习", "图像分类", "深度学习"),
+  abstract_en: [
+    This paper investigates the application of image classification in machine learning...
+  ],
+  keywords_en: ("machine learning", "image classification", "deep learning"),
+  
+  // ========== 课程设计专用 ==========
+  // grade: "优秀",
+  
+  // ========== 通用 ==========
+  header_text: none
+)
+```
+
+然后在 `main.typ` 中直接使用：
+
+```typst
+#import "template.typ": *
+#import "metadata/common.typ": metadata
+```
 
 ### 字体配置函数
 

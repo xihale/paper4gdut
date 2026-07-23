@@ -3,21 +3,25 @@
 
 #let thesis-cover(
   fonts: (songti: "SimSun", heiti: "SimHei", times: "Times New Roman", arial: "Arial"),
-  title: "",
-  title_en: "",
-  author: "",
-  student_id: "",
-  advisor: "",
-  major: "",
-  school: "",
-  class_info: "",
-  date: datetime.today(),
+  metadata: (:),
 ) = {
   // 获取字体变量
   let songti = fonts.songti
   let heiti = fonts.heiti
   let times = fonts.times
   let arial = fonts.arial
+  
+  // 从 metadata 提取字段
+  let title = metadata.title
+  let title_en = metadata.title_en
+  let author = metadata.author
+  let student_id = metadata.student_id
+  let advisor = metadata.advisor
+  let major = metadata.major
+  let school = metadata.school
+  let class_info = metadata.class_info
+  let date = metadata.date
+  
   // 封面图片路径（默认使用 images/thesis/ 下的图片）
   let logo-image = sys.inputs.at("logo-image", default: "../images/thesis/cover_logo.webp")
   let banner-image = sys.inputs.at("banner-image", default: "../images/thesis/cover_banner.webp")

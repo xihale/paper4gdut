@@ -131,18 +131,7 @@
 
     // 封面
     #if show_cover {
-      thesis-cover(
-        fonts: fonts,
-        title: metadata.title,
-        title_en: metadata.title_en,
-        author: metadata.author,
-        student_id: metadata.student_id,
-        advisor: metadata.advisor,
-        major: metadata.major,
-        school: metadata.school,
-        class_info: metadata.class_info,
-        date: metadata.date,
-      )
+      thesis-cover(fonts: fonts, metadata: metadata)
     }
 
     // 中文摘要
@@ -197,18 +186,7 @@
     #set page(numbering: none)
 
     // 封面
-    #course-report-cover(
-      fonts: fonts,
-      title: metadata.title,
-      author: metadata.author,
-      student_id: metadata.student_id,
-      advisor: metadata.advisor,
-      major: metadata.major,
-      school: metadata.school,
-      class_info: metadata.class_info,
-      grade: metadata.grade,
-      date: metadata.date,
-    )
+    #course-report-cover(fonts: fonts, metadata: metadata)
 
     // 正文
     #setup-header-footer(title: metadata.title, header_text: metadata.header_text)
