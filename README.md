@@ -44,31 +44,24 @@ paper4gdut/
 - `images/cover_logo.png` - 校徽
 - `images/cover_banner.png` - 广东工业大学横幅
 
-如需替换，请确保图片名称一致，或修改 `main.typ` 中通过 `--input` 参数传入自定义路径：
-
-```bash
-typst compile --input logo-image=/path/to/logo.png --input banner-image=/path/to/banner.png main.typ
-```
+如需替换，直接覆盖对应路径的图片，或修改 `chapters/0-thesis-cover.typ` / `chapters/0-course-report.typ` 中传给 `cover-header` 的路径参数。
 
 ### 4. 配置字体（可选）
 
-如果需要在没有预装字体的环境中使用，或者想使用特定版本的字体，可以在 `main.typ` 开头配置本地字体：
+模板默认使用系统字体（SimSun、SimHei、Times New Roman、Arial）。如需改用本地字体文件或换字体，直接编辑 `fonts.typ` 字典：
 
 ```typst
-#import "template.typ": *
-
-// 启用本地字体（默认使用系统字体如 SimSun、SimHei）
-configure-fonts(
+// fonts.typ
+#let fonts = (
   songti: "/absolute/path/to/simsun.ttf",  // 宋体
-  heiti: "/absolute/path/to/simhei.ttf",   // 黑体
-  times: "/absolute/path/to/times.ttf",    // Times New Roman
-  arial: "/absolute/path/to/arial.ttf",    // Arial（一级标题使用）
-  code: "/absolute/path/to/jetbrainsmono.ttf", // 代码字体
-  enable: true
+  heiti:  "/absolute/path/to/simhei.ttf",   // 黑体
+  times:  "/absolute/path/to/times.ttf",    // Times New Roman
+  arial:  "/absolute/path/to/arial.ttf",    // Arial
+  code:   "/absolute/path/to/jetbrainsmono.ttf",
 )
 ```
 
-**注意**：不配置字体或 `enable: false` 时，模板会使用默认的系统字体名（Windows 自带：SimSun、SimHei、Times New Roman、Arial）。
+值既可以是字体名（如 `"SimSun"`），也可以是 `.ttf`/`.otf` 文件绝对路径。
 
 ### 5. 选择模板类型
 
@@ -213,31 +206,17 @@ typst compile main.typ
 #import "metadata/common.typ": metadata
 ```
 
-### 字体配置函数
+### 字体配置
+
+编辑 `fonts.typ` 字典，五个字段对应五种字体用途：
 
 ```typst
-configure-fonts(
-  songti: string,    // 宋体字体路径或名称
-  heiti: string,     // 黑体字体路径或名称
-  times: string,     // Times New Roman 字体路径或名称
-  arial: string,     // Arial 字体路径或名称（一级标题使用）
-  code: string,      // 代码字体路径或名称
-  enable: bool       // 是否启用本地字体，默认 true
-)
-```
-
-**使用示例**：
-
-```typst
-// 禁用本地字体，使用系统默认字体
-configure-fonts(enable: false)
-
-// 指定字体路径
-configure-fonts(
-  songti: "C:/Windows/Fonts/simsun.ttc",
-  heiti: "C:/Windows/Fonts/simhei.ttf",
-  arial: "C:/Windows/Fonts/arial.ttf",
-  enable: true
+#let fonts = (
+  songti: "SimSun",          // 宋体（正文中文）
+  heiti:  "SimHei",          // 黑体（标题、标签）
+  times:  "Times New Roman", // 英文正文
+  arial:  "Arial",           // 一级标题英文部分
+  code:   "JetBrainsMono NF" // 代码块
 )
 ```
 
