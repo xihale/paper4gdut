@@ -1,63 +1,29 @@
 // 广东工业大学论文模板 - 通用版本
 
-// =================== 字体配置 ===================
+#import "fonts.typ": fonts
 
-// 默认字体（系统预设）
-#let default-songti = "SimSun"
-#let default-heiti = "SimHei"
-#let default-times = "Times New Roman"
-#let default-arial = "Arial"
-#let default-code = "JetBrainsMono NF"
+// =================== 通用尺寸常量 ===================
 
-// 本地字体覆盖变量
-#let local-songti = none
-#let local-heiti = none
-#let local-times = none
-#let local-arial = none
-#let local-code = none
-#let use-local-fonts = false
+#let section-title-size = 15.75pt  // 摘要/目录等居中标题字号
+#let heading-size = 16pt           // 正文一级~三级标题字号
+#let heading-size-4 = 14pt         // 正文四级标题字号
+#let header-footer-size = 9pt      // 页眉页脚字号
 
-// 字体配置函数
-#let configure-fonts(
-  songti: none,
-  heiti: none,
-  times: none,
-  arial: none,
-  code: none,
-  enable: true
-) = {
-  if songti != none { local-songti = songti }
-  if heiti != none { local-heiti = heiti }
-  if times != none { local-times = times }
-  if arial != none { local-arial = arial }
-  if code != none { local-code = code }
-  use-local-fonts = enable
+// 标题样式工厂：合并 level 2/3 的重复规则
+#let body-heading(size) = it => {
+  v(0.5em)
+  text(font: (fonts.arial, fonts.heiti), size: size, weight: "bold")[#it.body]
+  v(0.5em)
 }
-
-// 解析字体名称
-#let resolve-font(name, default) = {
-  if not use-local-fonts { return default }
-  let val = if name == "songti" { local-songti } else if name == "heiti" { local-heiti } else if name == "times" { local-times } else if name == "arial" { local-arial } else if name == "code" { local-code } else { none }
-  if val != none { val } else { default }
-}
-
-// 实际使用的字体
-#let songti = resolve-font("songti", default-songti)
-#let heiti = resolve-font("heiti", default-heiti)
-#let times = resolve-font("times", default-times)
-#let arial = resolve-font("arial", default-arial)
-#let code_font = resolve-font("code", default-code)
-#let fonts = (songti: songti, heiti: heiti, times: times, arial: arial, code: code_font)
 
 // =================== 通用设置 ===================
 
-// 通用格式设置
 #let common-settings(body) = {
   set page(
     paper: "a4",
     margin: (top: 30mm, bottom: 25mm, left: 30mm, right: 20mm),
   )
-  set text(font: (times, songti), size: 12pt, lang: "zh", weight: 400)
+  set text(font: (fonts.times, fonts.songti), size: 12pt, lang: "zh", weight: 400)
   set par(leading: 1.5em, first-line-indent: 2em, justify: true)
   set heading(numbering: "1.1.1")
 
@@ -65,30 +31,15 @@
     pagebreak(weak: true)
     v(2em)
     align(center)[
-      #text(font: (arial, heiti), size: 16pt, weight: "bold")[#it.body]
+      #text(font: (fonts.arial, fonts.heiti), size: heading-size, weight: "bold")[#it.body]
     ]
     v(1.5em)
   }
+  show heading.where(level: 2): body-heading(heading-size)
+  show heading.where(level: 3): body-heading(heading-size)
+  show heading.where(level: 4): body-heading(heading-size-4)
 
-  show heading.where(level: 2): it => {
-    v(1em)
-    text(font: (arial, heiti), size: 16pt, weight: "bold")[#it.body]
-    v(0.5em)
-  }
-
-  show heading.where(level: 3): it => {
-    v(0.5em)
-    text(font: (arial, heiti), size: 16pt, weight: "bold")[#it.body]
-    v(0.5em)
-  }
-
-  show heading.where(level: 4): it => {
-    v(0.5em)
-    text(font: (arial, heiti), size: 14pt, weight: "bold")[#it.body]
-    v(0.5em)
-  }
-
-  show strong: set text(font: (times, heiti), weight: 400)
+  show strong: set text(font: (fonts.times, fonts.heiti), weight: 400)
   show emph: set text(style: "normal")
   show figure.where(kind: image): set figure(supplement: [图])
   show figure.where(kind: table): set figure(supplement: [表])
@@ -103,7 +54,7 @@
     #set page(
       numbering: "1",
       header: context [
-        #set text(font: (times, songti), size: 9pt)
+        #set text(font: (fonts.times, fonts.songti), size: header-footer-size)
         #align(center)[
           #if header_text != none [#header_text] else [#title]
         ]
@@ -111,7 +62,7 @@
         #line(length: 100%, stroke: 0.5pt)
       ],
       footer: context [
-        #align(right, text(font: times, size: 9pt)[#counter(page).display()])
+        #align(right, text(font: fonts.times, size: header-footer-size)[#counter(page).display()])
       ]
     )
     #counter(page).update(1)
@@ -131,47 +82,41 @@
 
     // 封面
     #if show_cover {
-      thesis-cover(fonts: fonts, metadata: metadata)
+      thesis-cover(metadata)
     }
 
     // 中文摘要
-    [
-      #align(center)[
-        #text(font: heiti, size: 15.75pt, weight: 400)[摘  要]
-      ]
-      #v(1em)
-      #metadata.abstract_cn
-      #v(1em)
-      #text(font: heiti, size: 14pt, weight: 400)[关键词：]
-      #metadata.keywords_cn.join("；")
+    #align(center)[
+      #text(font: fonts.heiti, size: section-title-size, weight: 400)[摘  要]
     ]
+    #v(1em)
+    #metadata.abstract_cn
+    #v(1em)
+    #text(font: fonts.heiti, size: 14pt, weight: 400)[关键词：]
+    #metadata.keywords_cn.join("；")
 
     #pagebreak()
 
-    // 英文摘要
-    #if metadata.abstract_en != [] or metadata.keywords_en != () {
-      [
-        #align(center)[
-          #text(font: heiti, size: 15.75pt, weight: 400)[Abstract]
-        ]
-        #v(1em)
-        #metadata.abstract_en
-        #v(1em)
-        #text(font: heiti, size: 14pt, weight: 400)[Keywords: ]
-        #metadata.keywords_en.join("; ")
-        #pagebreak()
-      ]
-    }
-
-    // 目录
-    [
+    // 英文摘要（可选）
+    #if metadata.abstract_en != [] or metadata.keywords_en != () [
       #align(center)[
-        #text(font: heiti, size: 15.75pt, weight: 400)[目  录]
+        #text(font: fonts.heiti, size: section-title-size, weight: 400)[Abstract]
       ]
       #v(1em)
-      #outline(title: none, indent: auto, depth: 3)
+      #metadata.abstract_en
+      #v(1em)
+      #text(font: fonts.heiti, size: 14pt, weight: 400)[Keywords: ]
+      #metadata.keywords_en.join("; ")
       #pagebreak()
     ]
+
+    // 目录
+    #align(center)[
+      #text(font: fonts.heiti, size: section-title-size, weight: 400)[目  录]
+    ]
+    #v(1em)
+    #outline(title: none, indent: auto, depth: 3)
+    #pagebreak()
 
     // 正文
     #setup-header-footer(title: metadata.title, header_text: metadata.header_text)
@@ -186,7 +131,7 @@
     #set page(numbering: none)
 
     // 封面
-    #course-report-cover(fonts: fonts, metadata: metadata)
+    #course-report-cover(metadata)
 
     // 正文
     #setup-header-footer(title: metadata.title, header_text: metadata.header_text)
@@ -207,7 +152,7 @@
       inset: 8pt,
       radius: 4pt,
       align(left)[
-        text(font: code_font, size: 9pt, weight: 400)[#content]
+        text(font: fonts.code, size: 9pt, weight: 400)[#content]
       ]
     ),
     caption: caption,
