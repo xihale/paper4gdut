@@ -25,10 +25,11 @@
 }
 
 // 封面顶部公共块：校徽 + 校名横幅 + 大标题
-#let cover-header(logo, banner, title) = align(center)[
-  #image(logo, width: 25%)
+// logo-width/banner-width 可覆盖，默认值为课程设计封面所用尺寸
+#let cover-header(logo, banner, title, logo-width: 25%, banner-width: 70%) = align(center)[
+  #image(logo, width: logo-width)
   #v(0.5cm)
-  #image(banner, width: 70%)
+  #image(banner, width: banner-width)
   #v(2cm)
   #text(font: (fonts.arial, fonts.heiti), size: 24pt, weight: "bold")[#title]
   #v(2.5em)

@@ -7,7 +7,9 @@
 #let thesis-cover(metadata) = [
   #cover-header("../images/thesis/cover_logo.webp",
                 "../images/thesis/cover_banner.webp",
-                "本科毕业论文")
+                "本科毕业论文",
+                logo-width: 1.5cm,
+                banner-width: 8cm)
 
   #align(center)[
     #text(font: fonts.heiti, size: 22pt, weight: "bold")[#metadata.title]
