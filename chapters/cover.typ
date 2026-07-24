@@ -8,12 +8,11 @@
 // 替代手写的 box + v(4pt)/v(-4pt) + line() 技巧
 #let cover-info-table(rows) = {
   table(
-    columns: (5em, 14em),
+    columns: (6.5em, 20em),
     align: (right + horizon, center + horizon),
     inset: (x: 0.5em, y: 6pt),
     stroke: none,
     ..rows
-      .filter(((l, v)) => v != "")
       .map(((l, v)) => (
         text(font: fonts.heiti, size: 16pt, weight: "bold")[#l],
         table.cell(stroke: (bottom: 0.7pt))[

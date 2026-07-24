@@ -5,6 +5,8 @@
 #import "cover.typ": cover-info-table, cover-header
 
 #let course-report-cover(metadata) = [
+  // 封面页采用对称页边距，使校徽/横幅/标题在整页水平居中
+  #set page(margin: (top: 25mm, bottom: 25mm, left: 25mm, right: 25mm))
   #cover-header("../images/course/head.webp",
                 "../images/thesis/cover_banner.webp",
                 "程序设计课程设计报告")

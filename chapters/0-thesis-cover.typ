@@ -5,6 +5,9 @@
 #import "cover.typ": cover-info-table, cover-header
 
 #let thesis-cover(metadata) = [
+  // 封面页采用对称页边距，使校徽/横幅/标题在整页水平居中
+  // （正文用 30/20mm 不对称边距是为装订留位，封面不需要）
+  #set page(margin: (top: 25mm, bottom: 25mm, left: 25mm, right: 25mm))
   #cover-header("../images/thesis/cover_logo.webp",
                 "../images/thesis/cover_banner.webp",
                 "本科毕业论文",
