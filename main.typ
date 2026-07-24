@@ -1,15 +1,7 @@
 #import "template.typ": *
 #import "metadata/common.typ": metadata
 
-// 配置本地字体（可选）：取消注释并设置字体路径
-// configure-fonts(
-//   songti: "/path/to/your/simsun.ttf",
-//   heiti: "/path/to/your/simhei.ttf",
-//   times: "/path/to/times.ttf",
-//   arial: "/path/to/arial.ttf",
-//   code: "/path/to/jetbrainsmono.ttf",
-//   enable: false
-// )
+// 字体配置：编辑 fonts.typ 修改字体
 
 // ========== 选择文档类型 ==========
 // 取注释需要使用的模板
